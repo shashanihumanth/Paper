@@ -33,8 +33,8 @@ describe('App', () => {
     expect(
       screen.getByText('Invented sample races · illustrative posters'),
     ).toBeInTheDocument()
-    expect(screen.getByText('Maya Chen')).toBeInTheDocument()
-    expect(screen.getByText('+412 ft')).toBeInTheDocument()
+    expect(screen.getAllByText('Maya Chen').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('+412 ft').length).toBeGreaterThan(0)
     expect(screen.getByText(/from \$55/i)).toBeInTheDocument()
     expect(screen.getByText(/demo only — no email is stored/i)).toBeInTheDocument()
     expect(

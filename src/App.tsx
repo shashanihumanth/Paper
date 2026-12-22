@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import LiveDemo from './components/LiveDemo'
 import Poster from './components/Poster'
 import RecentRaces from './components/RecentRaces'
 import WaitlistForm from './components/WaitlistForm'
@@ -68,6 +69,8 @@ export default function App() {
         </section>
 
         <RecentRaces />
+
+        <LiveDemo />
       </main>
 
       <footer className="site-footer">
