@@ -1,0 +1,33 @@
+/* Ink route drawing shared by the framed Poster and the Recent races cards. */
+.route-loop {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.route-loop__grid {
+  fill: none;
+  stroke: var(--color-rule);
+  stroke-width: 1px;
+}
+
+.route-loop__path {
+  stroke: var(--color-ink);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-loop__start-ring {
+  fill: var(--color-poster);
+  stroke: var(--color-ink);
+  stroke-width: 1px;
+}
+
+.route-loop__start-dot {
+  fill: var(--color-ink);
+}
+
+.route-loop--mini .route-loop__path {
+  stroke-width: 3.5px;
+}

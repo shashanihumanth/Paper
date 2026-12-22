@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-22T10:57:52.417Z",
+        "reason": "Chosen sketch docs/design/launch.html and surface brief pin Lato for the quiet humanist sans"
+      }
+    ]
+  }
+}
