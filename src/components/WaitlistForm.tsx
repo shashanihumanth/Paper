@@ -5,10 +5,23 @@ import {
   useState,
   type FormEvent,
   type Ref,
+  type RefObject,
 } from 'react'
 import './WaitlistForm.css'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function focusCurrentTarget(
+  submitted: boolean,
+  successRef: RefObject<HTMLDivElement | null>,
+  inputRef: RefObject<HTMLInputElement | null>,
+) {
+  if (submitted) {
+    successRef.current?.focus()
+  } else {
+    inputRef.current?.focus()
+  }
+}
 
 export interface WaitlistFormHandle {
   focus: () => void
@@ -41,23 +54,16 @@ export default function WaitlistForm({
     ref,
     () => ({
       focus() {
-        if (submitted) {
-          successRef.current?.focus()
-        } else {
-          inputRef.current?.focus()
-        }
+        focusCurrentTarget(submitted, successRef, inputRef)
       },
     }),
     [submitted],
   )
 
   useEffect(() => {
-    if (submitted) {
-      successRef.current?.focus()
-    } else if (returnToFormRef.current) {
-      returnToFormRef.current = false
-      inputRef.current?.focus()
-    }
+    if (!submitted && !returnToFormRef.current) return
+    returnToFormRef.current = false
+    focusCurrentTarget(submitted, successRef, inputRef)
   }, [submitted])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

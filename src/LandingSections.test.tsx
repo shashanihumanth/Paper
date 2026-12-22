@@ -7,6 +7,12 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+// The route SVG is decorative (aria-hidden), so its presence is read from the
+// accessible Poster figure rather than from internal class names.
+function posterHasRoute(poster: HTMLElement): boolean {
+  return poster.querySelector('svg') !== null
+}
+
 describe('Landing page sections', () => {
   it('renders how it works as three ordered steps reached from the header', async () => {
     const user = userEvent.setup()
@@ -55,8 +61,8 @@ describe('Landing page sections', () => {
     expected.forEach((race, index) => {
       const poster = posters[index]
       expect(poster).toHaveAccessibleName(new RegExp(`Sample Poster for ${race.name}`))
-      expect(poster).toHaveClass('poster')
-      expect(poster.querySelector('.poster__route .route-loop')).not.toBeNull()
+      expect(within(poster).getByText(race.name)).toBeInTheDocument()
+      expect(posterHasRoute(poster)).toBe(true)
       expect(within(gallery).getAllByText(race.name).length).toBeGreaterThan(0)
       expect(gallery.querySelector(`#${race.id}`)).not.toBeNull()
     })

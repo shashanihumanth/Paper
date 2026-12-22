@@ -32,6 +32,7 @@ const METRES_PER_MILE = 1609.344
 const FRAME_LONG_SIDE = 1000
 const FRAME_PADDING = 40
 const MAX_PATH_POINTS = 600
+const MIN_ROUTE_POINTS = 2
 
 function toRadians(degrees: number): number {
   return (degrees * Math.PI) / 180
@@ -92,7 +93,7 @@ function collectPoints(doc: Document): GpxPoint[] {
       trackNodes.push(...directChildren(segment, 'trkpt'))
     }
     const trackPoints = parsePointElements(trackNodes)
-    if (trackPoints.length > 0) return trackPoints
+    if (trackPoints.length >= MIN_ROUTE_POINTS) return trackPoints
   }
 
   const route = doc.getElementsByTagNameNS('*', 'rte')[0]
@@ -280,7 +281,7 @@ export function parseGpx(text: string): GpxParseResult {
   }
 
   const points = collectPoints(doc)
-  if (points.length < 2) {
+  if (points.length < MIN_ROUTE_POINTS) {
     const trackOrRoute = Array.from(
       doc.getElementsByTagNameNS('*', 'trkpt'),
     ).length + Array.from(doc.getElementsByTagNameNS('*', 'rtept')).length

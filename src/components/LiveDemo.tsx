@@ -10,9 +10,9 @@ import {
   formatElevationInput,
   formatPace,
   formatPaceInput,
+  parseColonClock,
   parseDistanceInput,
   parseElevationInput,
-  parseFinishTimeInput,
   parsePaceInput,
   parsePlacement,
   type QuantityState,
@@ -155,7 +155,7 @@ export default function LiveDemo() {
     race.overallPlacement.trim() !== '' && parsePlacement(race.overallPlacement) === null
   const ageGroupPlacementInvalid =
     race.ageGroupPlacement.trim() !== '' && parsePlacement(race.ageGroupPlacement) === null
-  const finishTimeSeconds = parseFinishTimeInput(race.finishTime)
+  const finishTimeSeconds = parseColonClock(race.finishTime)
   const finishTimeInvalid = race.finishTime.trim() !== '' && finishTimeSeconds === null
 
   const posterRace: PosterRace = {
