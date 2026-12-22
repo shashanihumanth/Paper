@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Paceprint test fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Fixture Loop</name>
+    <trkseg>
+      <trkpt lat="47.6000" lon="-122.3000">
+        <ele>100</ele>
+        <time>2026-10-18T08:00:00Z</time>
+      </trkpt>
+      <trkpt lat="47.6000" lon="-122.2900">
+        <ele>110</ele>
+        <time>2026-10-18T08:08:00Z</time>
+      </trkpt>
+      <trkpt lat="47.6100" lon="-122.2900">
+        <ele>100</ele>
+        <time>2026-10-18T08:16:00Z</time>
+      </trkpt>
+      <trkpt lat="47.6100" lon="-122.3000">
+        <ele>120</ele>
+        <time>2026-10-18T08:24:00Z</time>
+      </trkpt>
+      <trkpt lat="47.6000" lon="-122.3000">
+        <ele>100</ele>
+        <time>2026-10-18T08:30:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

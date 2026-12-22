@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Paceprint test fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>First track</name>
+    <trkseg>
+      <trkpt lat="47.6000" lon="-122.3000">
+        <ele>100</ele>
+        <time>2026-10-18T08:00:00Z</time>
+      </trkpt>
+      <trkpt lat="47.6000" lon="-122.2900">
+        <ele>110</ele>
+        <time>2026-10-18T08:04:00Z</time>
+      </trkpt>
+      <trkpt lat="47.6100" lon="-122.2900">
+        <ele>100</ele>
+        <time>2026-10-18T08:08:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>Second track</name>
+    <trkseg>
+      <trkpt lat="10.0000" lon="10.0000">
+        <ele>400</ele>
+        <time>2026-10-18T09:00:00Z</time>
+      </trkpt>
+      <trkpt lat="11.0000" lon="11.0000">
+        <ele>900</ele>
+        <time>2026-10-18T10:00:00Z</time>
+      </trkpt>
+      <trkpt lat="12.0000" lon="12.0000">
+        <ele>400</ele>
+        <time>2026-10-18T11:00:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+  <rte>
+    <name>Ignored route</name>
+    <rtept lat="20.0000" lon="20.0000" />
+    <rtept lat="21.0000" lon="21.0000" />
+    <rtept lat="22.0000" lon="22.0000" />
+  </rte>
+</gpx>

@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T11:00:41Z",
+  "title": "Design System: Paceprint",
+  "extensions": {
+    "colorMeta": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream Ground",
+        "canonical": "#f7f3ea",
+        "tonalRamp": [
+          "#352c18",
+          "#5e4e28",
+          "#897038",
+          "#b59347",
+          "#c7ac6f",
+          "#d6c39a",
+          "#e6dcc4",
+          "#f7f4ed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Frame Paper",
+        "canonical": "#eee8dc",
+        "tonalRamp": [
+          "#322a1b",
+          "#584a2f",
+          "#806b41",
+          "#a88c53",
+          "#bda679",
+          "#cfc0a1",
+          "#e2d9c8",
+          "#f6f4ee"
+        ]
+      },
+      "poster": {
+        "role": "neutral",
+        "displayName": "Poster Paper",
+        "canonical": "#f8f4eb",
+        "tonalRamp": [
+          "#362c17",
+          "#604f26",
+          "#8c7135",
+          "#b99442",
+          "#caad6c",
+          "#d8c498",
+          "#e7dcc3",
+          "#f7f4ed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#211e1a",
+        "tonalRamp": [
+          "#2a2722",
+          "#4b443c",
+          "#6b6256",
+          "#8c806f",
+          "#a69c8f",
+          "#c0b9b0",
+          "#dad6d1",
+          "#f4f2f1"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "#3a342d",
+        "tonalRamp": [
+          "#2a2722",
+          "#4b443c",
+          "#6c6155",
+          "#8d7f6e",
+          "#a79c8e",
+          "#c0b9b0",
+          "#dad5d0",
+          "#f4f2f1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#423c34",
+        "tonalRamp": [
+          "#2a2722",
+          "#4b443c",
+          "#6b6256",
+          "#8c806f",
+          "#a69c8f",
+          "#c0b9b0",
+          "#dad6d1",
+          "#f4f2f1"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body Brown",
+        "canonical": "#554d42",
+        "tonalRamp": [
+          "#2a2722",
+          "#4b453c",
+          "#6c6255",
+          "#8d806e",
+          "#a79d8e",
+          "#c0b9b0",
+          "#dad6d0",
+          "#f4f2f1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Umber",
+        "canonical": "#6c6357",
+        "tonalRamp": [
+          "#2a2723",
+          "#4a443d",
+          "#6a6257",
+          "#8b8070",
+          "#a59c90",
+          "#bfb9b1",
+          "#d9d6d1",
+          "#f3f2f1"
+        ]
+      },
+      "clay": {
+        "role": "primary",
+        "displayName": "Clay Accent",
+        "canonical": "#ad5037",
+        "tonalRamp": [
+          "#371d15",
+          "#633124",
+          "#8f4632",
+          "#bd593e",
+          "#ce7e68",
+          "#daa496",
+          "#e8cac2",
+          "#f8efed"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Muted Sage",
+        "canonical": "#7b8b76",
+        "tonalRamp": [
+          "#252924",
+          "#41483e",
+          "#5d6859",
+          "#788873",
+          "#97a393",
+          "#b5bdb2",
+          "#d3d8d2",
+          "#f2f3f1"
+        ]
+      },
+      "sage-deep": {
+        "role": "secondary",
+        "displayName": "Deep Sage",
+        "canonical": "#4d5c49",
+        "tonalRamp": [
+          "#242a23",
+          "#3f4a3c",
+          "#5b6b56",
+          "#758c70",
+          "#94a690",
+          "#b4c0b0",
+          "#d3d9d1",
+          "#f2f3f1"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger",
+        "canonical": "#9a2f1c",
+        "tonalRamp": [
+          "#3d1710",
+          "#6d261a",
+          "#9f3522",
+          "#d34229",
+          "#df6b57",
+          "#e6988a",
+          "#efc3bb",
+          "#faedeb"
+        ]
+      },
+      "wall": {
+        "role": "neutral",
+        "displayName": "Warm Plaster",
+        "canonical": "#d8c6ad",
+        "tonalRamp": [
+          "#32281b",
+          "#59472e",
+          "#816640",
+          "#a98552",
+          "#bea078",
+          "#d0bca0",
+          "#e2d7c8",
+          "#f6f3ee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "rgba(33, 30, 26, 0.18)",
+        "tonalRamp": [
+          "#2a2823",
+          "#4a463d",
+          "#6a6557",
+          "#8b8471",
+          "#a59f91",
+          "#bfbbb1",
+          "#d9d7d1",
+          "#f3f3f1"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "rgba(33, 30, 26, 0.55)",
+        "tonalRamp": [
+          "#272725",
+          "#464441",
+          "#64625d",
+          "#827f79",
+          "#9e9c97",
+          "#bab9b6",
+          "#d6d6d4",
+          "#f3f2f2"
+        ]
+      },
+      "input-surface": {
+        "role": "neutral",
+        "displayName": "Input Surface",
+        "canonical": "rgba(255, 255, 255, 0.43)",
+        "tonalRamp": [
+          "#342c19",
+          "#5c4e2b",
+          "#86703b",
+          "#b0934b",
+          "#c3ac72",
+          "#d3c49d",
+          "#e5dcc6",
+          "#f7f4ee"
+        ]
+      },
+      "card-surface": {
+        "role": "neutral",
+        "displayName": "Card Surface",
+        "canonical": "rgba(255, 255, 255, 0.18)",
+        "tonalRamp": [
+          "#342c19",
+          "#5c4d2a",
+          "#86703b",
+          "#b1924a",
+          "#c4ab72",
+          "#d4c39c",
+          "#e5dbc6",
+          "#f7f4ee"
+        ]
+      },
+      "sage-wash": {
+        "role": "secondary",
+        "displayName": "Sage Wash",
+        "canonical": "rgba(123, 139, 118, 0.14)",
+        "tonalRamp": [
+          "#2d2a20",
+          "#4f4b38",
+          "#726c4f",
+          "#958e66",
+          "#aea788",
+          "#c5c1ab",
+          "#dcdace",
+          "#f4f4f0"
+        ]
+      },
+      "sage-border": {
+        "role": "secondary",
+        "displayName": "Sage Border",
+        "canonical": "rgba(77, 92, 73, 0.4)",
+        "tonalRamp": [
+          "#272924",
+          "#45483e",
+          "#636859",
+          "#828873",
+          "#9ea393",
+          "#babdb2",
+          "#d6d8d2",
+          "#f3f3f1"
+        ]
+      },
+      "wall-shadow": {
+        "role": "neutral",
+        "displayName": "Wall Shadow",
+        "canonical": "rgba(33, 30, 26, 0.2)",
+        "tonalRamp": [
+          "#2a2723",
+          "#4a463d",
+          "#6a6457",
+          "#8b8271",
+          "#a59e91",
+          "#bfbab1",
+          "#d9d6d1",
+          "#f3f3f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Two-line hero headline; the second line is italic clay."
+      },
+      "display-tablet": {
+        "displayName": "Display Tablet",
+        "purpose": "Hero headline at the 1000px breakpoint."
+      },
+      "display-phone": {
+        "displayName": "Display Phone",
+        "purpose": "Fluid hero headline on phones, 44–64px."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Paceprint serif wordmark in the header."
+      },
+      "wordmark-phone": {
+        "displayName": "Wordmark Phone",
+        "purpose": "Wordmark on phones."
+      },
+      "title": {
+        "displayName": "Poster Title",
+        "purpose": "Runner name and poster numerals, scaled by container queries."
+      },
+      "poster-race": {
+        "displayName": "Poster Race Name",
+        "purpose": "Race name in the Poster top row, fluid with container width."
+      },
+      "poster-name": {
+        "displayName": "Poster Runner Name",
+        "purpose": "Runner name in the Poster name row, fluid with container width."
+      },
+      "poster-stat": {
+        "displayName": "Poster Stat Value",
+        "purpose": "Serif stat values with tabular numerals, fluid with container width."
+      },
+      "card-title": {
+        "displayName": "Sample Card Title",
+        "purpose": "Race name in Recent races sample cards."
+      },
+      "success-title": {
+        "displayName": "Success Title",
+        "purpose": "Serif title in the waitlist success panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hero lede and reading copy."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Lede on phones."
+      },
+      "base": {
+        "displayName": "Base",
+        "purpose": "Document base font size."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Email field text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kickers, form labels, buttons, nav, section heads, poster labels, and footer."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Header nav and CTA, helper copy, footer, and reset button."
+      },
+      "label-md": {
+        "displayName": "Label Medium",
+        "purpose": "Primary button, skip link, and validation message."
+      },
+      "micro": {
+        "displayName": "Poster Micro",
+        "purpose": "Poster stat labels and summary meta, fluid with container width."
+      },
+      "micro-sm": {
+        "displayName": "Poster Micro Small",
+        "purpose": "Poster top-row meta and location, fluid with container width."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-frame",
+        "value": "0 24px 34px rgba(44, 31, 18, 0.28), 0 5px 8px rgba(44, 31, 18, 0.2)",
+        "purpose": "The framed Poster only."
+      },
+      {
+        "name": "blur-wall-shadow",
+        "value": "14px",
+        "purpose": "Soft contact shadow band beneath the frame on the plaster wall."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 0.61, 0.36, 1)",
+        "purpose": "Hover and focus colour transitions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "140ms",
+        "purpose": "Colour transitions on buttons, links, and inputs."
+      },
+      {
+        "name": "duration-base",
+        "value": "220ms",
+        "purpose": "Reserved for larger state changes; reduced-motion overrides disable all durations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1000px"
+      },
+      {
+        "name": "header-wrap",
+        "value": "720px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "waitlist-stack",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Dark filled waitlist submit button; 48px tall, square, ink fill with poster text.",
+      "html": "<button class=\"ds-btn-primary\" type=\"submit\">Join the waitlist</button>",
+      "css": ".ds-btn-primary { height: 48px; padding: 0 18px; border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-ink); color: var(--color-poster); font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.22, 0.61, 0.36, 1); } .ds-btn-primary:hover { background: var(--color-ink-hover); } .ds-btn-primary:active { background: var(--color-ink); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Outlined header waitlist control; 36px tall, square, fills ink on hover.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#waitlist\">Join waitlist</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border: 1px solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 140ms cubic-bezier(0.22, 0.61, 0.36, 1), color 140ms cubic-bezier(0.22, 0.61, 0.36, 1); } .ds-btn-outline:hover { background: var(--color-ink); color: var(--color-poster); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Email Input",
+      "kind": "input",
+      "refersTo": "input-email",
+      "description": "Square 48px outlined email field with a tracked label and demo-only note.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-email\">Join the waitlist</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" name=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\" /><p class=\"ds-field__note\">Demo only — no email is stored. Concept project.</p></div>",
+      "css": ".ds-field { max-width: 540px; } .ds-field__label { display: block; margin-bottom: 9px; font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); } .ds-input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 13px; border: 1px solid var(--color-rule-strong); border-radius: 0; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; outline-offset: 3px; } .ds-input::placeholder { color: var(--color-muted); opacity: 1; } .ds-input:hover { border-color: var(--color-ink); } .ds-input[aria-invalid='true'] { border-color: var(--color-danger); } .ds-input:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; } .ds-field__note { margin: 9px 0 0; font-family: var(--font-sans); font-size: 11px; line-height: 1.45; color: var(--color-muted); }"
+    },
+    {
+      "name": "Waitlist Success Panel",
+      "kind": "custom",
+      "description": "Sage-washed local success state that replaces the form after a valid demo submission.",
+      "html": "<div class=\"ds-success\"><div role=\"status\"><p class=\"ds-success__title\">Demo complete — no email was sent or stored.</p><p class=\"ds-success__note\">This is a concept project. Nothing left your browser and nothing was saved.</p></div><button class=\"ds-success__reset\" type=\"button\">Use a different email</button></div>",
+      "css": ".ds-success { display: flex; flex-direction: column; align-items: flex-start; max-width: 540px; } .ds-success > [role='status'] { box-sizing: border-box; width: 100%; padding: 14px 16px; border: 1px solid var(--color-sage-border); background: var(--color-sage-wash); } .ds-success__title { margin: 0 0 4px; font-family: var(--font-serif); font-size: 19px; line-height: 1.2; color: var(--color-ink); } .ds-success__note { margin: 4px 0 0; font-family: var(--font-sans); font-size: 11px; line-height: 1.45; color: var(--color-muted); } .ds-success__reset { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--color-clay); font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .ds-success__reset:hover { color: var(--color-ink); } .ds-success__reset:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Poster",
+      "kind": "custom",
+      "refersTo": "poster",
+      "description": "The single approved Poster composition: top meta, ink route band, runner name, and serif stats.",
+      "html": "<figure class=\"ds-poster\"><div class=\"ds-poster__top\"><div><strong class=\"ds-poster__race\">Kestrel Point Half</strong><span>Kestrel Point, WA</span></div><div class=\"ds-poster__meta\">18 October 2026<br />13.1 mi</div></div><div class=\"ds-poster__route\"><svg viewBox=\"0 0 1020 522\" preserveAspectRatio=\"xMidYMid meet\" aria-hidden=\"true\"><path d=\"M0 104 H1020 M0 261 H1020 M0 418 H1020 M255 0 V522 M510 0 V522 M765 0 V522\" fill=\"none\" stroke=\"rgba(33,30,26,0.18)\" stroke-width=\"6\" /><path d=\"M 160 430 C 120 380 140 312 196 286 C 236 266 236 196 288 164 C 334 136 390 164 420 214 C 448 260 508 276 550 226 C 592 176 650 150 704 186 C 752 220 742 286 788 320 C 834 354 900 332 924 382 C 950 436 904 478 844 480 C 782 482 730 444 678 452 C 624 460 606 506 548 512 C 494 518 450 490 398 492 C 334 494 280 474 226 470 C 192 468 172 452 160 430 Z\" fill=\"none\" stroke=\"#211e1a\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></div><div class=\"ds-poster__name\"><strong>Maya Chen</strong><span>13.1 mi<br />1:42:08</span></div><dl class=\"ds-poster__stats\"><div><dt>Time</dt><dd>1:42:08</dd></div><div><dt>Pace</dt><dd>7:48/mi</dd></div><div><dt>Elevation</dt><dd>+412 ft</dd></div><div><dt>Place</dt><dd>184</dd></div><div><dt>Age group</dt><dd>22</dd></div></dl></figure>",
+      "css": ".ds-poster { box-sizing: border-box; display: flex; flex-direction: column; width: 360px; aspect-ratio: 0.78; margin: 0; padding: 16px; border: 1px solid var(--color-rule); background: var(--color-poster); color: var(--color-ink); font-family: var(--font-sans); } .ds-poster__top { display: flex; justify-content: space-between; gap: 10px; font-size: 9px; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); } .ds-poster__race { display: block; margin-bottom: 1px; font-family: var(--font-serif); font-size: 16px; line-height: 1.05; letter-spacing: -0.01em; text-transform: none; color: var(--color-ink); } .ds-poster__meta { text-align: right; } .ds-poster__route { flex: 1; min-height: 90px; margin: 11px 0 8px; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); } .ds-poster__route svg { width: 100%; height: 100%; display: block; } .ds-poster__name { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; } .ds-poster__name strong { font-family: var(--font-serif); font-size: 25px; font-weight: 400; line-height: 0.9; letter-spacing: -0.02em; } .ds-poster__name span { font-size: 8px; line-height: 1.5; letter-spacing: 0.08em; text-align: right; text-transform: uppercase; color: var(--color-muted); } .ds-poster__stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; margin: 9px 0 0; padding-top: 10px; border-top: 1px solid var(--color-rule); } .ds-poster__stats dt { margin-bottom: 4px; font-size: 7px; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); } .ds-poster__stats dd { margin: 0; font-family: var(--font-serif); font-size: 15px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Sample Race Card",
+      "kind": "card",
+      "refersTo": "sample-card",
+      "description": "Mini paper sample ticket with a clay bar, ink route loop, title, and Sample label.",
+      "html": "<article class=\"ds-sample-card\"><div class=\"ds-sample-card__poster\" aria-hidden=\"true\"><span class=\"ds-sample-card__bar\"></span><svg class=\"ds-sample-card__route\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><path d=\"M14 56 C22 42 22 20 38 16 C51 12 54 30 63 30 C74 30 78 18 88 24 C95 29 86 46 74 50 C61 55 59 65 45 62 C32 59 24 66 14 56 Z\" fill=\"none\" stroke=\"#211e1a\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg><span class=\"ds-sample-card__rule\"></span></div><div><h3 class=\"ds-sample-card__title\">Lantern Bay 10K</h3><p class=\"ds-sample-card__meta\">10K · 48:21 <span>Sample</span></p></div></article>",
+      "css": ".ds-sample-card { box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--color-rule); background: var(--color-card); } .ds-sample-card__poster { position: relative; flex: none; width: 86px; height: 112px; padding: 8px; box-sizing: border-box; border: 1px solid var(--color-rule); background: var(--color-poster); overflow: hidden; } .ds-sample-card__bar { display: block; width: 25px; height: 4px; margin-bottom: 7px; background: var(--color-clay); } .ds-sample-card__route { position: absolute; top: 24px; left: 8px; width: 70px; height: 66px; } .ds-sample-card__rule { position: absolute; bottom: 8px; left: 8px; width: 36px; height: 1px; background: var(--color-rule-strong); } .ds-sample-card__title { margin: 0 0 5px; font-family: var(--font-serif); font-size: 20px; font-weight: 400; line-height: 1; letter-spacing: -0.01em; } .ds-sample-card__meta { margin: 0; font-family: var(--font-sans); font-size: 10px; line-height: 1.55; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); } .ds-sample-card__meta span { display: block; }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "section-heading",
+      "description": "Thin-rule editorial section head with an uppercase title and muted note.",
+      "html": "<div class=\"ds-section-head\"><h2 class=\"ds-section-head__title\">Recent races</h2><p class=\"ds-section-head__note\">Invented sample races · illustrative posters</p></div>",
+      "css": ".ds-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding-top: 4px; border-top: 1px solid var(--color-rule); font-family: var(--font-sans); } .ds-section-head__title { margin: 0; font-size: 10px; font-weight: 700; line-height: 1.4; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-ink-soft); } .ds-section-head__note { margin: 0; font-size: 10px; line-height: 1.4; letter-spacing: 0.06em; color: var(--color-muted); }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "description": "Slim header with serif wordmark, tracked section links, and outlined waitlist control.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-header__wordmark\" href=\"#main\">Paceprint</a><nav class=\"ds-header__nav\" aria-label=\"Sections\"><a href=\"#how-it-works\">How it works</a><a href=\"#samples\">Samples</a><a href=\"#offer\">Offer</a><a href=\"#faq\">FAQ</a></nav><a class=\"ds-btn-outline\" href=\"#waitlist\">Join waitlist</a></header>",
+      "css": ".ds-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-bottom: 12px; border-bottom: 1px solid var(--color-rule); background: var(--color-cream); font-family: var(--font-sans); } .ds-header__wordmark { margin-right: auto; font-family: var(--font-serif); font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; } .ds-header__nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-soft); } .ds-header__nav a { padding: 7px 0; color: inherit; text-decoration: none; } .ds-header__nav a:hover { color: var(--color-clay); } .ds-header__nav a:focus-visible, .ds-header__wordmark:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Framed Keepsake",
+    "overview": "Paceprint is the premium product page played straight: one framed race Poster is the single object of desire, warm editorial space surrounds it, and the waitlist is obvious. The page behaves like a quiet gallery wall rather than a sports app: warm cream ground, deep ink, a clay accent, muted sage, and a warm plaster wall carry the entire surface. A transitional serif sets headlines, names, and numbers; a humanist sans sets body copy, labels, and controls.\n\nThe look is the category standard chosen deliberately. It refuses the category's predictable opposite — loud athletic energy, gimmicks, a different metaphor — and it also refuses generic product-page gloss. Every element is drawn with hairline rules, square corners, outlined inputs, a dark filled primary button, a natural paper frame and its shadow, and small paper Sample Race cards with ink route loops. Texture, not decoration, does the work: the plaster wall and paper surfaces have subtle material grain, while the interface itself stays flat and legible.\n\nThe first viewport composes header, hero copy, waitlist form, framed Sample Poster, and \"Recent races\" strip as one viewport at desktop and a calm stack on mobile. Later sections inherit this system rather than restyling it: shared tokens, the Poster composition, the waitlist form, and the editorial section header are the vocabulary for the rest of the page.",
+    "keyCharacteristics": [
+      "Warm cream and plaster ground with deep ink type and one clay accent.",
+      "Transitional serif display with clay italics; humanist sans for body, labels, and controls.",
+      "Square corners everywhere, thin hairline rules, outlined inputs, and a dark filled primary button.",
+      "A framed Sample Poster as the largest visual, with ink route loops on paper.",
+      "One shared Poster, waitlist, and section vocabulary for every later ticket.",
+      "Contrast held to the WCAG 2.2 AA floor, with reduced motion honoured globally."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Clay is the only accent colour; use it for the kicker, the italic headline phrase, small marks, link hover, and one action per view, never as a large field. Sage appears only to confirm local success.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Floor Rule",
+        "body": "Every text token clears 4.5:1 on cream, paper, poster, card, and success surfaces; the sketch's lighter grey microcopy was deepened to muted rather than kept as decoration.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep clay as the sole accent and use sage only for local success feedback.",
+      "Do use square corners, 1px hairline rules, and the frontmatter spacing scale for every new section.",
+      "Do render every Poster through the shared Poster component and every route through RouteLoop.",
+      "Do reuse WaitlistForm with a unique id for the closing waitlist, keeping validation and demo-only copy identical.",
+      "Do keep text tokens at 4.5:1 or better on cream, paper, poster, card, and sage-wash surfaces.",
+      "Do use the editorial section header for each new section rather than inventing another heading treatment."
+    ],
+    "donts": [
+      "Don't introduce rounded cards, glass, neon, decorative gradients, or a second visual metaphor.",
+      "Don't replace the paper frame and poster composition with a different mockup or template picker.",
+      "Don't use clay for large fields; it is an accent, not a surface colour.",
+      "Don't use the sketch's lighter grey values for microcopy; use muted or darker so contrast stays AA.",
+      "Don't send, store, or persist waitlist emails, or add analytics, cookies, or third-party scripts.",
+      "Don't show real event names, logos, trademarks, testimonials, press, or counts; label invented Sample Races as invented."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "00f196dd1eb73f6cb0e9cc213fd7f91d210d72df9cc8a5abe824402b8daaeedb"
+  }
+}

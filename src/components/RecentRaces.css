@@ -1,0 +1,27 @@
+.sample-row {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sample-row__item {
+  display: flex;
+  min-width: 0;
+}
+
+.sample-row__item > .sample-card {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .sample-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
