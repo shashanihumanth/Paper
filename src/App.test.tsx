@@ -35,10 +35,12 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(screen.getAllByText('Maya Chen').length).toBeGreaterThan(0)
     expect(screen.getAllByText('+412 ft').length).toBeGreaterThan(0)
-    expect(screen.getByText(/from \$55/i)).toBeInTheDocument()
-    expect(screen.getByText(/demo only — no email is stored/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/from \$55/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/demo only — no email is stored/i).length).toBeGreaterThan(0)
     expect(
-      screen.getByText(/paceprint is a concept project; no posters are currently for sale/i),
+      within(screen.getByRole('contentinfo')).getByText(
+        /paceprint is a concept project; no posters are currently for sale/i,
+      ),
     ).toBeInTheDocument()
 
     for (const raceName of ['Lantern Bay 10K', 'Kestrel Point Half', 'Alder Ridge Marathon']) {
@@ -50,9 +52,10 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const email = screen.getByLabelText(/join the waitlist/i)
+    const hero = screen.getByRole('region', { name: /your race, worth framing/i })
+    const email = within(hero).getByLabelText(/join the waitlist/i)
     await user.type(email, 'not-an-email')
-    await user.click(screen.getByRole('button', { name: /join the waitlist/i }))
+    await user.click(within(hero).getByRole('button', { name: /join the waitlist/i }))
 
     const error = await screen.findByRole('alert')
     expect(error).toHaveTextContent(/valid email/i)
@@ -64,8 +67,9 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const email = screen.getByLabelText(/join the waitlist/i)
-    await user.click(screen.getByRole('button', { name: /join the waitlist/i }))
+    const hero = screen.getByRole('region', { name: /your race, worth framing/i })
+    const email = within(hero).getByLabelText(/join the waitlist/i)
+    await user.click(within(hero).getByRole('button', { name: /join the waitlist/i }))
 
     const error = await screen.findByRole('alert')
     expect(error).toHaveTextContent(/enter your email/i)
@@ -82,9 +86,10 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const email = screen.getByLabelText(/join the waitlist/i)
+    const hero = screen.getByRole('region', { name: /your race, worth framing/i })
+    const email = within(hero).getByLabelText(/join the waitlist/i)
     await user.type(email, 'runner@example.com')
-    await user.click(screen.getByRole('button', { name: /join the waitlist/i }))
+    await user.click(within(hero).getByRole('button', { name: /join the waitlist/i }))
 
     const status = await screen.findByRole('status')
     expect(status).toHaveTextContent(/no email was sent or stored/i)
@@ -106,6 +111,7 @@ describe('App', () => {
 
     await user.click(headerControl)
 
-    expect(screen.getByLabelText(/join the waitlist/i)).toHaveFocus()
+    const hero = screen.getByRole('region', { name: /your race, worth framing/i })
+    expect(within(hero).getByLabelText(/join the waitlist/i)).toHaveFocus()
   })
 })

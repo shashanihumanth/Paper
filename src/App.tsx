@@ -1,5 +1,10 @@
 import type { MouseEvent } from 'react'
+import Closing from './components/Closing'
+import Examples from './components/Examples'
+import Faq from './components/Faq'
+import HowItWorks from './components/HowItWorks'
 import LiveDemo from './components/LiveDemo'
+import Offer from './components/Offer'
 import Poster from './components/Poster'
 import RecentRaces from './components/RecentRaces'
 import WaitlistForm from './components/WaitlistForm'
@@ -29,7 +34,7 @@ export default function App() {
         </a>
         <nav className="site-nav" aria-label="Sections">
           <a href="#how-it-works">How it works</a>
-          <a href="#samples">Samples</a>
+          <a href="#examples">Samples</a>
           <a href="#offer">Offer</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -71,6 +76,16 @@ export default function App() {
         <RecentRaces />
 
         <LiveDemo />
+
+        <HowItWorks />
+
+        <Examples />
+
+        <Offer />
+
+        <Faq />
+
+        <Closing />
       </main>
 
       <footer className="site-footer">

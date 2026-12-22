@@ -114,6 +114,14 @@
   min-height: 0;
 }
 
+.landing-section {
+  padding-top: var(--space-8);
+}
+
+.landing-section .section-head + * {
+  margin-top: var(--space-2);
+}
+
 .hero {
   display: grid;
   flex: 1 1 auto;

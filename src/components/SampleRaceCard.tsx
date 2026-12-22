@@ -4,9 +4,10 @@ import './SampleRaceCard.css'
 
 interface SampleRaceCardProps {
   race: SampleRace
+  href?: string
 }
 
-export default function SampleRaceCard({ race }: SampleRaceCardProps) {
+export default function SampleRaceCard({ race, href }: SampleRaceCardProps) {
   return (
     <article className="sample-card">
       <div className="sample-card__poster" aria-hidden="true">
@@ -15,7 +16,15 @@ export default function SampleRaceCard({ race }: SampleRaceCardProps) {
         <span className="sample-card__rule" />
       </div>
       <div className="sample-card__copy">
-        <h3 className="sample-card__title">{race.raceName}</h3>
+        <h3 className="sample-card__title">
+          {href ? (
+            <a className="sample-card__link" href={href}>
+              {race.raceName}
+            </a>
+          ) : (
+            race.raceName
+          )}
+        </h3>
         <p className="sample-card__meta">
           {race.summary} <span className="sample-card__tag">Sample</span>
         </p>
