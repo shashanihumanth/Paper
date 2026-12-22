@@ -38,7 +38,7 @@ The site is a local-only, single-page web experience that is not hosted or publi
 - English-only with USD pricing and worldwide shipping assumed. The concept offers unframed Posters in 18×24 in, 24×36 in, and A2, with an illustrative “From $55” price anchor and “Frame not included.”
 - The site identifies itself as a concept project with no posters currently for sale. No fabricated proof or real race identities are used: no testimonials, press logos, waitlist counts, real event names, logos, or trademarks. Sample Races and gallery Races are invented.
 - The site stays local-only: no hosting, publishing, or deployment workflow.
-- Undecided: visual direction, palette, typography, layout, and page narrative (settled in `/impeccable shape`); brand voice; exact print materials and fulfillment details; launch timing.
+- Undecided: brand voice; exact print materials and fulfillment details; launch timing.
 - Terminology follows `GLOSSARY.md`: Race, Route, Race Stats, Poster, Sample Race.
 
 ## Brand Commitments
@@ -49,6 +49,7 @@ The site is a local-only, single-page web experience that is not hosted or publi
 - No fabricated social proof.
 - Sample Races and gallery Races use invented races, never real event names, logos, or trademarks.
 - Posters are unframed.
+- Visual direction: the category-standard, convention-forward presentation is a deliberate standing preference for Paceprint; execute the chosen look at full fidelity rather than replacing it with a novel metaphor or gimmick.
 
 ## Evidence on Hand
 
