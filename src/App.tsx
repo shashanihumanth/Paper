@@ -40,7 +40,6 @@ export default function App() {
       <main id="main" className="page__main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero__copy">
-            <p className="kicker">Personalized race posters</p>
             <h1 id="hero-title" className="headline">
               Your race,{' '}
               <br />

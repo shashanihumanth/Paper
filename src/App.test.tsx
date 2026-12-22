@@ -29,7 +29,6 @@ describe('App', () => {
       screen.getByRole('heading', { level: 1, name: /your race, worth framing/i }),
     ).toBeInTheDocument()
     expect(screen.getByText(/turn your gps route and race stats/i)).toBeInTheDocument()
-    expect(screen.getByText(/personalized race posters/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /recent races/i })).toBeInTheDocument()
     expect(
       screen.getByText('Invented sample races · illustrative posters'),
