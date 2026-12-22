@@ -128,27 +128,6 @@
   padding: 4px 0 0 4px;
 }
 
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 18px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-clay);
-}
-
-.kicker::before {
-  content: "";
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: var(--color-clay);
-}
-
 .headline {
   margin: 0 0 20px;
   font-family: var(--font-serif);

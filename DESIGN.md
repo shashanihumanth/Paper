@@ -212,7 +212,7 @@ The first viewport composes header, hero copy, waitlist form, framed Sample Post
 A warm paper palette: cream and plaster grounds, ink and softened ink for type and structure, one clay accent, and a muted sage for the local success state.
 
 ### Primary
-- **Clay** (`clay`): the single accent. It marks the hero kicker and its rule, the italic second line of the headline, sample-card bars, active links, and the reset action. It is deepened from the sketch's tone so small text meets 4.5:1 on cream.
+- **Clay** (`clay`): the single accent. It marks the italic second line of the headline, sample-card bars, active links, and the reset action. It is deepened from the sketch's tone so small text meets 4.5:1 on cream.
 
 ### Secondary
 - **Sage**, **Sage Deep**, **Sage Wash**, and **Sage Border** (`sage`, `sage-deep`, `sage-wash`, `sage-border`): reserved for the local waitlist success state and positive feedback.
@@ -228,7 +228,7 @@ A warm paper palette: cream and plaster grounds, ink and softened ink for type a
 - **Rule**, **Rule Strong**, and **Wall Shadow** (`rule`, `rule-strong`, `wall-shadow`): hairline dividers, card borders, input outlines, and the soft contact shadow on the plaster.
 
 ### Named Rules
-**The One Accent Rule.** Clay is the only accent colour; use it for the kicker, the italic headline phrase, small marks, link hover, and one action per view, never as a large field. Sage appears only to confirm local success.
+**The One Accent Rule.** Clay is the only accent colour; use it for the italic headline phrase, small marks, link hover, and one action per view, never as a large field. Sage appears only to confirm local success.
 
 **The Contrast Floor Rule.** Every text token clears 4.5:1 on cream, paper, poster, card, and success surfaces; the sketch's lighter grey microcopy was deepened to muted rather than kept as decoration.
 
@@ -241,13 +241,13 @@ A warm paper palette: cream and plaster grounds, ink and softened ink for type a
 - **Wordmark** (serif, 30px, line-height 1, tracking -0.02em; 26px on phones): the Paceprint name in the header.
 - **Poster Title** (serif, 27px on the full Poster, fluid via container queries): runner name; race name and Poster numerals scale between 11px and 17px with the Poster's width so a thumbnail never overflows.
 - **Body** (Lato, 18px, line-height 1.5, max measure 480px): the hero lede; smaller copy stays at 16–17px on phones.
-- **Label** (Lato, 10–12px, weight 700, uppercase, tracking 0.08–0.18em): kickers, form labels, buttons, nav, section heads, poster labels, and footer; micro labels on the Poster use container-query fluid sizing with 7–9px floors.
+- **Label** (Lato, 10–12px, weight 700, uppercase, tracking 0.08–0.18em): form labels, buttons, nav, section heads, poster labels, and footer; micro labels on the Poster use container-query fluid sizing with 7–9px floors.
 
 ## Layout
 
 A single full-height page column with `min-height: 100vh`, 42px side gutters, 16px gaps, and 24px top / 16px bottom padding. On desktop the header is a slim three-part row (wordmark left, four tracked nav links, outlined "Join waitlist" right), the hero is a two-column grid (1.04fr copy / 0.96fr visual) with a fluid 24–46px gap, the wall fills the hero height up to 560px, and "Recent races" closes the viewport as a three-column strip above the footer. The framed Poster is 66% of the wall width capped at 400px, keeps a 0.78 aspect ratio, and is slightly rotated -1deg; container-query units also limit its width by wall height.
 
-Breakpoints: at 1000px the hero stacks (copy, then a 420px-tall wall), the headline becomes 64px, and the Recent races cards become one column; at 720px the header moves the outline CTA beside the wordmark and wraps the nav underneath; at 600px gutters tighten to 18px, the headline fluidly scales between 44 and 64px, the waitlist row stacks, and the footer stacks. The Poster uses container queries on its own inline size: stats stay in one row above a 260px container and wrap to a three-column grid below it. Spacing follows the 4–48px scale in frontmatter (`--space-1` through `--space-12`) plus the 42px gutter.
+Breakpoints: at 1000px the hero stacks (copy, then a 420px-tall wall), the headline becomes 64px, and the Recent races cards become one column; at 720px the header moves the outline CTA beside the wordmark and wraps the nav underneath; at 600px gutters tighten to 18px, the headline fluidly scales between 44 and 64px, and the footer stacks; at 480px the waitlist row stacks. The Poster uses container queries on its own inline size: stats stay in one row above a 260px container and wrap to a three-column grid below it. Spacing follows the 4–48px scale in frontmatter (`--space-1` through `--space-12`) plus the 42px gutter.
 
 ## Elevation & Depth
 
