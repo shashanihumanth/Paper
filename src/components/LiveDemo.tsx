@@ -3,6 +3,7 @@ import Poster from './Poster'
 import Section, { SectionHead } from './Section'
 import { KESTREL_POINT_HALF } from '../data/sampleRaces'
 import {
+  formatClock,
   formatDistance,
   formatDistanceInput,
   formatElevation,
@@ -11,17 +12,18 @@ import {
   formatPaceInput,
   parseDistanceInput,
   parseElevationInput,
+  parseFinishTimeInput,
   parsePaceInput,
   parsePlacement,
-  type DemoRaceState,
   type QuantityState,
+  type RaceState,
   type UnitSystem,
-} from '../domain/demoRace'
+} from '../domain/raceState'
 import { parseGpx, type GpxError } from '../domain/gpx'
 import { describePosterRace, type PosterRace } from '../domain/poster'
 import './LiveDemo.css'
 
-function createSampleState(unit: UnitSystem = 'mi'): DemoRaceState {
+function createSampleState(unit: UnitSystem = 'mi'): RaceState {
   const sample = KESTREL_POINT_HALF
   const distance = parseDistanceInput(sample.distance?.replace(/\s*mi$/, '') ?? '', 'mi')
   const pace = parsePaceInput(sample.pace?.replace(/\/mi$/, '') ?? '', 'mi')
@@ -51,18 +53,6 @@ function createSampleState(unit: UnitSystem = 'mi'): DemoRaceState {
   }
 }
 
-function convertQuantity(
-  quantity: QuantityState,
-  unit: UnitSystem,
-  format: (canonical: number, unit: UnitSystem) => string,
-): QuantityState {
-  if (quantity.canonical === null) return { canonical: null, text: '' }
-  return {
-    canonical: quantity.canonical,
-    text: format(quantity.canonical, unit),
-  }
-}
-
 function quantityFrom(
   canonical: number | null,
   unit: UnitSystem,
@@ -83,25 +73,21 @@ function gpxErrorMessage(error: GpxError): string {
 
 export default function LiveDemo() {
   const [unit, setUnit] = useState<UnitSystem>('mi')
-  const [race, setRace] = useState<DemoRaceState>(() => createSampleState('mi'))
+  const [race, setRace] = useState<RaceState>(() => createSampleState('mi'))
   const [routeLabel, setRouteLabel] = useState('Sample Race route')
   const [gpxError, setGpxError] = useState<string | null>(null)
   const gpxInputRef = useRef<HTMLInputElement>(null)
   const gpxRequestRef = useRef(0)
 
-  function updateField<Key extends keyof DemoRaceState>(
+  function updateField<Key extends keyof RaceState>(
     key: Key,
-    value: DemoRaceState[Key],
+    value: RaceState[Key],
   ) {
     setRace((current) => ({ ...current, [key]: value }))
   }
 
-  function updateQuantity(
-    key: 'distance' | 'pace' | 'elevation',
-    text: string,
-    canonical: number | null,
-  ) {
-    setRace((current) => ({ ...current, [key]: { text, canonical } }))
+  function updateQuantity(key: 'distance' | 'pace' | 'elevation', quantity: QuantityState) {
+    setRace((current) => ({ ...current, [key]: quantity }))
   }
 
   function switchUnit(nextUnit: UnitSystem) {
@@ -109,9 +95,9 @@ export default function LiveDemo() {
     setUnit(nextUnit)
     setRace((current) => ({
       ...current,
-      distance: convertQuantity(current.distance, nextUnit, formatDistanceInput),
-      pace: convertQuantity(current.pace, nextUnit, formatPaceInput),
-      elevation: convertQuantity(current.elevation, nextUnit, formatElevationInput),
+      distance: quantityFrom(current.distance.canonical, nextUnit, formatDistanceInput),
+      pace: quantityFrom(current.pace.canonical, nextUnit, formatPaceInput),
+      elevation: quantityFrom(current.elevation.canonical, nextUnit, formatElevationInput),
     }))
   }
 
@@ -169,6 +155,8 @@ export default function LiveDemo() {
     race.overallPlacement.trim() !== '' && parsePlacement(race.overallPlacement) === null
   const ageGroupPlacementInvalid =
     race.ageGroupPlacement.trim() !== '' && parsePlacement(race.ageGroupPlacement) === null
+  const finishTimeSeconds = parseFinishTimeInput(race.finishTime)
+  const finishTimeInvalid = race.finishTime.trim() !== '' && finishTimeSeconds === null
 
   const posterRace: PosterRace = {
     runnerName: race.runnerName.trim(),
@@ -179,7 +167,7 @@ export default function LiveDemo() {
       race.distance.canonical === null
         ? undefined
         : formatDistance(race.distance.canonical, unit),
-    finishTime: race.finishTime.trim() || undefined,
+    finishTime: finishTimeSeconds === null ? undefined : formatClock(finishTimeSeconds),
     pace: race.pace.canonical === null ? undefined : formatPace(race.pace.canonical, unit),
     elevationGain:
       race.elevation.canonical === null
@@ -366,11 +354,10 @@ export default function LiveDemo() {
                   inputMode="decimal"
                   value={race.distance.text}
                   onChange={(event) =>
-                    updateQuantity(
-                      'distance',
-                      event.target.value,
-                      parseDistanceInput(event.target.value, unit),
-                    )
+                    updateQuantity('distance', {
+                      text: event.target.value,
+                      canonical: parseDistanceInput(event.target.value, unit),
+                    })
                   }
                 />
               </div>
@@ -385,7 +372,14 @@ export default function LiveDemo() {
                   type="text"
                   value={race.finishTime}
                   onChange={(event) => updateField('finishTime', event.target.value)}
+                  aria-invalid={finishTimeInvalid ? true : undefined}
+                  aria-describedby={finishTimeInvalid ? 'demo-finish-time-error' : undefined}
                 />
+                {finishTimeInvalid ? (
+                  <p id="demo-finish-time-error" className="demo__error" role="alert">
+                    Finish time must be in H:MM:SS or M:SS format.
+                  </p>
+                ) : null}
               </div>
 
               <div className="demo__field">
@@ -400,11 +394,10 @@ export default function LiveDemo() {
                   placeholder="7:48"
                   value={race.pace.text}
                   onChange={(event) =>
-                    updateQuantity(
-                      'pace',
-                      event.target.value,
-                      parsePaceInput(event.target.value, unit),
-                    )
+                    updateQuantity('pace', {
+                      text: event.target.value,
+                      canonical: parsePaceInput(event.target.value, unit),
+                    })
                   }
                 />
               </div>
@@ -420,11 +413,10 @@ export default function LiveDemo() {
                   inputMode="decimal"
                   value={race.elevation.text}
                   onChange={(event) =>
-                    updateQuantity(
-                      'elevation',
-                      event.target.value,
-                      parseElevationInput(event.target.value, unit),
-                    )
+                    updateQuantity('elevation', {
+                      text: event.target.value,
+                      canonical: parseElevationInput(event.target.value, unit),
+                    })
                   }
                 />
               </div>

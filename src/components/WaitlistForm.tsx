@@ -1,30 +1,60 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type FormEvent,
+  type Ref,
+} from 'react'
 import './WaitlistForm.css'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export interface WaitlistFormHandle {
+  focus: () => void
+}
 
 interface WaitlistFormProps {
   id?: string
   label?: string
   buttonLabel?: string
+  ref?: Ref<WaitlistFormHandle>
 }
 
 export default function WaitlistForm({
   id = 'waitlist',
   label = 'Join the waitlist',
   buttonLabel = 'Join the waitlist',
+  ref,
 }: WaitlistFormProps) {
   const emailId = `${id}-email`
   const noteId = `${id}-note`
   const errorId = `${id}-error`
   const inputRef = useRef<HTMLInputElement>(null)
+  const successRef = useRef<HTMLDivElement>(null)
   const [email, setEmail] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const returnToFormRef = useRef(false)
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      focus() {
+        if (submitted) {
+          successRef.current?.focus()
+        } else {
+          inputRef.current?.focus()
+        }
+      },
+    }),
+    [submitted],
+  )
+
   useEffect(() => {
-    if (returnToFormRef.current && !submitted) {
+    if (submitted) {
+      successRef.current?.focus()
+    } else if (returnToFormRef.current) {
       returnToFormRef.current = false
       inputRef.current?.focus()
     }
@@ -56,7 +86,12 @@ export default function WaitlistForm({
   if (submitted) {
     return (
       <div id={id} className="waitlist waitlist--complete" tabIndex={-1}>
-        <div className="waitlist__success" role="status">
+        <div
+          ref={successRef}
+          className="waitlist__success"
+          role="status"
+          tabIndex={-1}
+        >
           <p className="waitlist__success-title">Demo complete — no email was sent or stored.</p>
           <p className="waitlist__fine">
             This is a concept project. Nothing left your browser and nothing was saved.

@@ -166,6 +166,64 @@ describe('Live demo', () => {
     expect(within(demo).getByText('7')).toBeInTheDocument()
   })
 
+  it('shows Finish Time canonically, rejects invalid text, and keeps the field editable', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const demo = getLiveDemo()
+    const finishTime = within(demo).getByLabelText(/finish time/i)
+    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
+
+    await user.clear(finishTime)
+    await user.type(finishTime, '75:00')
+    expect(finishTime).toHaveValue('75:00')
+    expect(within(poster).getAllByText('1:15:00').length).toBeGreaterThan(0)
+    expect(within(poster).queryAllByText('75:00')).toHaveLength(0)
+
+    await user.clear(finishTime)
+    await user.type(finishTime, 'not-a-time')
+    const error = within(demo).getByRole('alert')
+    expect(error).toHaveTextContent(/h:mm:ss or m:ss/i)
+    expect(finishTime).toHaveAttribute('aria-invalid', 'true')
+    expect(finishTime).toHaveAccessibleDescription(/h:mm:ss or m:ss/i)
+    expect(finishTime).toHaveValue('not-a-time')
+    expect(within(poster).queryAllByText('not-a-time')).toHaveLength(0)
+    expect(within(poster).queryAllByText('1:15:00')).toHaveLength(0)
+
+    await user.clear(finishTime)
+    await user.type(finishTime, '52:5')
+    expect(within(demo).queryByRole('alert')).not.toBeInTheDocument()
+    expect(finishTime).not.toHaveAttribute('aria-invalid')
+    expect(within(poster).getAllByText('52:05').length).toBeGreaterThan(0)
+  })
+
+  it('formats a pace over 60 minutes as total minutes and seconds in both units', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const demo = getLiveDemo()
+    const pace = within(demo).getByLabelText(/^pace/i)
+    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
+
+    await user.clear(pace)
+    await user.type(pace, '75:00')
+    expect(pace).toHaveValue('75:00')
+    expect(within(poster).getAllByText('75:00/mi').length).toBeGreaterThan(0)
+
+    await user.click(within(demo).getByRole('button', { name: /kilometres/i }))
+    expect(pace).toHaveValue('46:36')
+    expect(within(poster).getAllByText('46:36/km').length).toBeGreaterThan(0)
+
+    await user.clear(pace)
+    await user.type(pace, '75:00')
+    expect(pace).toHaveValue('75:00')
+    expect(within(poster).getAllByText('75:00/km').length).toBeGreaterThan(0)
+
+    await user.click(within(demo).getByRole('button', { name: /miles/i }))
+    expect(pace).toHaveValue('120:42')
+    expect(within(poster).getAllByText('120:42/mi').length).toBeGreaterThan(0)
+  })
+
   it('opens in miles, converts unit-dependent stats, and does not drift across repeated toggles', async () => {
     const user = userEvent.setup()
     render(<App />)

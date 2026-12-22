@@ -7,7 +7,7 @@ export interface QuantityState {
   canonical: number | null
 }
 
-export interface DemoRaceState {
+export interface RaceState {
   runnerName: string
   raceName: string
   date: string
@@ -26,11 +26,15 @@ export const FEET_TO_METRES = 0.3048
 
 const DECIMAL_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/
 
-function parseNumber(raw: string): number | null {
-  const normalized = raw.trim().replace(/,/g, '')
+export function parseDecimal(raw: string): number | null {
+  const normalized = raw.trim()
   if (!DECIMAL_PATTERN.test(normalized)) return null
   const value = Number(normalized)
   return Number.isFinite(value) ? value : null
+}
+
+function parseNumber(raw: string): number | null {
+  return parseDecimal(raw.replace(/,/g, ''))
 }
 
 function formatDecimal(value: number, decimals: number): string {
@@ -60,6 +64,38 @@ export function formatClock(totalSeconds: number): string {
   return `${minutes}:${String(seconds).padStart(2, '0')}`
 }
 
+function parseColonClock(raw: string): number | null {
+  const trimmed = raw.trim()
+  if (!trimmed) return null
+  const parts = trimmed.split(':')
+  if (parts.length < 2 || parts.length > 3) return null
+  if (!parts.every((part) => /^\d+$/.test(part))) return null
+
+  let seconds: number
+  if (parts.length === 2) {
+    const [minutes, secs] = parts.map(Number)
+    if (secs >= 60) return null
+    seconds = minutes * 60 + secs
+  } else {
+    const [hours, minutes, secs] = parts.map(Number)
+    if (minutes >= 60 || secs >= 60) return null
+    seconds = hours * 3600 + minutes * 60 + secs
+  }
+
+  return seconds > 0 ? seconds : null
+}
+
+export function parseFinishTimeInput(raw: string): number | null {
+  return parseColonClock(raw)
+}
+
+function formatPaceSeconds(totalSeconds: number): string {
+  const whole = Math.max(0, Math.round(totalSeconds))
+  const minutes = Math.floor(whole / 60)
+  const seconds = whole % 60
+  return `${minutes}:${String(seconds).padStart(2, '0')}`
+}
+
 export function formatDistanceInput(miles: number, unit: UnitSystem): string {
   return formatDecimal(distanceIn(miles, unit), 1)
 }
@@ -69,7 +105,7 @@ export function formatDistance(miles: number, unit: UnitSystem): string {
 }
 
 export function formatPaceInput(secondsPerMile: number, unit: UnitSystem): string {
-  return formatClock(paceIn(secondsPerMile, unit))
+  return formatPaceSeconds(paceIn(secondsPerMile, unit))
 }
 
 export function formatPace(secondsPerMile: number, unit: UnitSystem): string {
@@ -97,24 +133,8 @@ export function parseDistanceInput(raw: string, unit: UnitSystem): number | null
 }
 
 export function parsePaceInput(raw: string, unit: UnitSystem): number | null {
-  const trimmed = raw.trim()
-  if (!trimmed) return null
-  const parts = trimmed.split(':')
-  if (parts.length < 2 || parts.length > 3) return null
-  if (!parts.every((part) => /^\d+$/.test(part))) return null
-
-  let seconds: number
-  if (parts.length === 2) {
-    const [minutes, secs] = parts.map(Number)
-    if (secs >= 60) return null
-    seconds = minutes * 60 + secs
-  } else {
-    const [hours, minutes, secs] = parts.map(Number)
-    if (minutes >= 60 || secs >= 60) return null
-    seconds = hours * 3600 + minutes * 60 + secs
-  }
-
-  if (seconds <= 0) return null
+  const seconds = parseColonClock(raw)
+  if (seconds === null) return null
   return unit === 'mi' ? seconds : seconds * MILES_TO_KILOMETRES
 }
 

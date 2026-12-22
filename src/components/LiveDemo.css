@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: stretch;
-  gap: clamp(24px, 3.4vw, 48px);
+  gap: clamp(var(--space-6), 3.4vw, var(--space-12));
 }
 
 .demo__form {
@@ -50,7 +50,7 @@
 .demo__field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -76,7 +76,7 @@
   width: 100%;
   height: 44px;
   min-width: 0;
-  padding: 0 11px;
+  padding: 0 13px;
   border: 1px solid var(--color-rule-strong);
   border-radius: var(--radius-square);
   background: var(--color-surface);
@@ -104,7 +104,7 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 11px;
+  padding: 0 13px;
   border: 1px solid var(--color-rule);
   background: var(--color-card);
   font-family: var(--font-sans);
@@ -117,7 +117,7 @@
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 4px 0;
+  padding: var(--space-1) 0;
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.4;
@@ -126,8 +126,8 @@
 
 .demo__file::file-selector-button {
   min-height: 36px;
-  margin-right: 12px;
-  padding: 0 14px;
+  margin-right: var(--space-3);
+  padding: 0 var(--space-4);
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-square);
   background: transparent;
@@ -187,7 +187,7 @@
 
 .demo__unit {
   height: 34px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 0;
   border-radius: var(--radius-square);
   background: transparent;

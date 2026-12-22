@@ -4,11 +4,10 @@ import './Poster.css'
 
 interface PosterProps {
   race: PosterRace
-  className?: string
   label?: string
 }
 
-export default function Poster({ race, className, label }: PosterProps) {
+export default function Poster({ race, label }: PosterProps) {
   const stats = [
     { label: 'Time', value: race.finishTime },
     { label: 'Pace', value: race.pace },
@@ -17,10 +16,8 @@ export default function Poster({ race, className, label }: PosterProps) {
     { label: 'Age group', value: race.ageGroupPlacement },
   ].filter((stat): stat is { label: string; value: string } => Boolean(stat.value))
 
-  const classes = ['poster', className].filter(Boolean).join(' ')
-
   return (
-    <figure className={classes} aria-label={label}>
+    <figure className="poster" aria-label={label}>
       <div className="poster__top">
         <div className="poster__race">
           <strong className="poster__race-name">{race.raceName || 'Race name'}</strong>
