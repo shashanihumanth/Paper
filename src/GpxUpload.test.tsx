@@ -1,33 +1,28 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { getLiveDemo, getLivePoster } from './test/queries'
 import denseGpx from './test/fixtures/gpx/dense.gpx?raw'
 import incompleteGpx from './test/fixtures/gpx/incomplete.gpx?raw'
 import malformedGpx from './test/fixtures/gpx/malformed.gpx?raw'
 import multiRouteGpx from './test/fixtures/gpx/multi-route.gpx?raw'
 import multiTrackGpx from './test/fixtures/gpx/multi-track.gpx?raw'
 import routelessGpx from './test/fixtures/gpx/routeless.gpx?raw'
+import trackOnePointRouteGpx from './test/fixtures/gpx/track-one-point-route.gpx?raw'
 import validGpx from './test/fixtures/gpx/valid.gpx?raw'
 
 afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function getLiveDemo() {
-  return screen.getByRole('region', { name: /live demo/i })
-}
-
 function gpxFile(name: string, content: string) {
   return new File([content], name, { type: 'application/gpx+xml' })
 }
 
-function getLivePoster(demo: HTMLElement) {
-  return within(demo).getByRole('figure', { name: /live poster preview/i })
-}
-
 // The route SVG is decorative (aria-hidden), so geometry is read from the
-// accessible Poster figure rather than from its internal class names.
+// accessible Poster figure rather than from its internal class names. The path
+// is the unfilled stroke; the start marker is the last circle drawn.
 function posterRoutePath(poster: HTMLElement): string {
   return poster.querySelector('svg path[fill="none"]')?.getAttribute('d') ?? ''
 }
@@ -179,6 +174,30 @@ describe('Live demo GPX upload', () => {
     )
 
     expect(await within(demo).findByText('Imported route · multi-route.gpx')).toBeInTheDocument()
+    expect(within(demo).getByLabelText(/distance/i)).toHaveValue('0.8')
+    expect(within(demo).getAllByText('0.8 mi').length).toBeGreaterThan(0)
+    expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('')
+    expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('')
+    expect(within(demo).getByLabelText(/elevation gain/i)).toHaveValue('+33')
+    expect(within(demo).getByText('+33 ft')).toBeInTheDocument()
+    expect(posterRoutePath(poster).match(/[ML]/g) ?? []).toHaveLength(3)
+  })
+
+  it('falls back to the first route when the first track has fewer than two valid points', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const demo = getLiveDemo()
+    const poster = getLivePoster(demo)
+
+    await user.upload(
+      within(demo).getByLabelText(/upload gpx file/i),
+      gpxFile('track-one-point-route.gpx', trackOnePointRouteGpx),
+    )
+
+    expect(
+      await within(demo).findByText('Imported route · track-one-point-route.gpx'),
+    ).toBeInTheDocument()
     expect(within(demo).getByLabelText(/distance/i)).toHaveValue('0.8')
     expect(within(demo).getAllByText('0.8 mi').length).toBeGreaterThan(0)
     expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('')

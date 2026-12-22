@@ -53,18 +53,22 @@ function elevationIn(feet: number, unit: UnitSystem): number {
   return unit === 'mi' ? feet : feet * FEET_TO_METRES
 }
 
-export function formatClock(totalSeconds: number): string {
-  const whole = Math.max(0, Math.round(totalSeconds))
-  const hours = Math.floor(whole / 3600)
-  const minutes = Math.floor((whole % 3600) / 60)
-  const seconds = whole % 60
-  if (hours > 0) {
-    return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
-  }
-  return `${minutes}:${String(seconds).padStart(2, '0')}`
+function wholeSeconds(totalSeconds: number): { total: number; seconds: string } {
+  const total = Math.max(0, Math.round(totalSeconds))
+  return { total, seconds: String(total % 60).padStart(2, '0') }
 }
 
-function parseColonClock(raw: string): number | null {
+export function formatClock(totalSeconds: number): string {
+  const { total, seconds } = wholeSeconds(totalSeconds)
+  const hours = Math.floor(total / 3600)
+  if (hours > 0) {
+    const minutes = Math.floor((total % 3600) / 60)
+    return `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`
+  }
+  return `${Math.floor(total / 60)}:${seconds}`
+}
+
+export function parseColonClock(raw: string): number | null {
   const trimmed = raw.trim()
   if (!trimmed) return null
   const parts = trimmed.split(':')
@@ -85,15 +89,9 @@ function parseColonClock(raw: string): number | null {
   return seconds > 0 ? seconds : null
 }
 
-export function parseFinishTimeInput(raw: string): number | null {
-  return parseColonClock(raw)
-}
-
 function formatPaceSeconds(totalSeconds: number): string {
-  const whole = Math.max(0, Math.round(totalSeconds))
-  const minutes = Math.floor(whole / 60)
-  const seconds = whole % 60
-  return `${minutes}:${String(seconds).padStart(2, '0')}`
+  const { total, seconds } = wholeSeconds(totalSeconds)
+  return `${Math.floor(total / 60)}:${seconds}`
 }
 
 export function formatDistanceInput(miles: number, unit: UnitSystem): string {

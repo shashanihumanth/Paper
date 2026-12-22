@@ -2,10 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
-
-function getLiveDemo() {
-  return screen.getByRole('region', { name: /live demo/i })
-}
+import { getLiveDemo, getLivePoster } from './test/queries'
 
 describe('Live demo', () => {
   it('opens with the invented Sample Race and its live Poster', () => {
@@ -105,7 +102,7 @@ describe('Live demo', () => {
     expect(runnerError).toHaveTextContent(/runner name is required/i)
     expect(runnerName).toHaveAttribute('aria-invalid', 'true')
     expect(runnerName).toHaveAccessibleDescription(/runner name is required/i)
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
+    const poster = getLivePoster(demo)
     expect(within(poster).getByText('Runner name')).toBeInTheDocument()
 
     await user.type(runnerName, 'Maya Chen')
@@ -172,7 +169,7 @@ describe('Live demo', () => {
 
     const demo = getLiveDemo()
     const finishTime = within(demo).getByLabelText(/finish time/i)
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
+    const poster = getLivePoster(demo)
 
     await user.clear(finishTime)
     await user.type(finishTime, '75:00')
@@ -203,7 +200,7 @@ describe('Live demo', () => {
 
     const demo = getLiveDemo()
     const pace = within(demo).getByLabelText(/^pace/i)
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
+    const poster = getLivePoster(demo)
 
     await user.clear(pace)
     await user.type(pace, '75:00')
