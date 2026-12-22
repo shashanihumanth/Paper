@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Paceprint test fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Routeless fixture</name>
+  </metadata>
+  <wpt lat="47.6000" lon="-122.3000">
+    <name>Only a waypoint</name>
+  </wpt>
+</gpx>

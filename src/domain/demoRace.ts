@@ -49,7 +49,7 @@ function elevationIn(feet: number, unit: UnitSystem): number {
   return unit === 'mi' ? feet : feet * FEET_TO_METRES
 }
 
-function formatClock(totalSeconds: number): string {
+export function formatClock(totalSeconds: number): string {
   const whole = Math.max(0, Math.round(totalSeconds))
   const hours = Math.floor(whole / 3600)
   const minutes = Math.floor((whole % 3600) / 60)

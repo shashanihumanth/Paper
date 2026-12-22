@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import Poster from './Poster'
 import Section, { SectionHead } from './Section'
 import { KESTREL_POINT_HALF } from '../data/sampleRaces'
@@ -17,6 +17,7 @@ import {
   type QuantityState,
   type UnitSystem,
 } from '../domain/demoRace'
+import { parseGpx, type GpxError } from '../domain/gpx'
 import { describePosterRace, type PosterRace } from '../domain/poster'
 import './LiveDemo.css'
 
@@ -62,9 +63,31 @@ function convertQuantity(
   }
 }
 
+function quantityFrom(
+  canonical: number | null,
+  unit: UnitSystem,
+  format: (canonical: number, unit: UnitSystem) => string,
+): QuantityState {
+  if (canonical === null) return { canonical: null, text: '' }
+  return { canonical, text: format(canonical, unit) }
+}
+
+function gpxErrorMessage(error: GpxError): string {
+  switch (error) {
+    case 'routeless':
+      return 'That GPX file has no route points to draw. Choose a file with a track or route.'
+    case 'malformed':
+      return 'That GPX file could not be read as a valid GPX route. Check the file and try again.'
+  }
+}
+
 export default function LiveDemo() {
   const [unit, setUnit] = useState<UnitSystem>('mi')
   const [race, setRace] = useState<DemoRaceState>(() => createSampleState('mi'))
+  const [routeLabel, setRouteLabel] = useState('Sample Race route')
+  const [gpxError, setGpxError] = useState<string | null>(null)
+  const gpxInputRef = useRef<HTMLInputElement>(null)
+  const gpxRequestRef = useRef(0)
 
   function updateField<Key extends keyof DemoRaceState>(
     key: Key,
@@ -93,8 +116,51 @@ export default function LiveDemo() {
   }
 
   function resetSampleRace() {
+    gpxRequestRef.current += 1
     setUnit('mi')
     setRace(createSampleState('mi'))
+    setRouteLabel('Sample Race route')
+    setGpxError(null)
+    if (gpxInputRef.current) gpxInputRef.current.value = ''
+  }
+
+  async function handleGpxFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    const file = input.files?.[0]
+    if (!file) return
+
+    const requestId = gpxRequestRef.current + 1
+    gpxRequestRef.current = requestId
+    setGpxError(null)
+
+    let text: string
+    try {
+      text = await file.text()
+    } catch {
+      if (requestId !== gpxRequestRef.current) return
+      setGpxError('That GPX file could not be read. Try choosing it again.')
+      input.value = ''
+      return
+    }
+    if (requestId !== gpxRequestRef.current) return
+    input.value = ''
+
+    const result = parseGpx(text)
+    if (!result.ok) {
+      setGpxError(gpxErrorMessage(result.error))
+      return
+    }
+
+    const derived = result.race
+    setRace((current) => ({
+      ...current,
+      finishTime: derived.finishTime ?? '',
+      distance: quantityFrom(derived.distanceMiles, unit, formatDistanceInput),
+      pace: quantityFrom(derived.paceSecondsPerMile, unit, formatPaceInput),
+      elevation: quantityFrom(derived.elevationGainFeet, unit, formatElevationInput),
+      route: derived.route,
+    }))
+    setRouteLabel(`Imported route · ${file.name}`)
   }
 
   const runnerError = race.runnerName.trim() === '' ? 'Runner name is required.' : null
@@ -227,7 +293,33 @@ export default function LiveDemo() {
                     *
                   </span>
                 </span>
-                <span className="demo__route-value">Sample Race route</span>
+                <span className="demo__route-value">{routeLabel}</span>
+              </div>
+
+              <div className="demo__field demo__field--wide">
+                <label className="demo__label" htmlFor="demo-gpx-file">
+                  Upload GPX file
+                </label>
+                <input
+                  id="demo-gpx-file"
+                  ref={gpxInputRef}
+                  className="demo__file"
+                  type="file"
+                  accept=".gpx,application/gpx+xml,application/xml,text/xml"
+                  onChange={handleGpxFileChange}
+                  aria-invalid={gpxError ? true : undefined}
+                  aria-describedby={
+                    gpxError ? 'demo-gpx-note demo-gpx-error' : 'demo-gpx-note'
+                  }
+                />
+                <p id="demo-gpx-note" className="demo__hint">
+                  Your GPX file stays in your browser — it is never uploaded or saved.
+                </p>
+                {gpxError ? (
+                  <p id="demo-gpx-error" className="demo__error" role="alert">
+                    {gpxError}
+                  </p>
+                ) : null}
               </div>
             </div>
           </fieldset>
