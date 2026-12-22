@@ -1,7 +1,7 @@
 .editorial-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 10px;
   min-height: 0;
 }
 
