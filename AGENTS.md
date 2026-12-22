@@ -22,6 +22,7 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 - The runtime is self-contained: first-party code and self-hosted assets only, with no cookies, analytics, or third-party scripts.
 - The live demo and invented Sample Races are the only proof on the page: no testimonials, press logos, or waitlist counts.
 - Gallery and Sample Races use invented races, never real event names, logos, or trademarks.
+- Accessibility baseline: WCAG 2.2 AA, including keyboard operation, visible focus, labelled controls, sufficient contrast, and reduced-motion support.
 
 ## Subagents
 
