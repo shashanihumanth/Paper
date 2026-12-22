@@ -53,13 +53,13 @@ function elevationIn(feet: number, unit: UnitSystem): number {
   return unit === 'mi' ? feet : feet * FEET_TO_METRES
 }
 
-function wholeSeconds(totalSeconds: number): { total: number; seconds: string } {
+function roundedClockParts(totalSeconds: number): { total: number; seconds: string } {
   const total = Math.max(0, Math.round(totalSeconds))
   return { total, seconds: String(total % 60).padStart(2, '0') }
 }
 
 export function formatClock(totalSeconds: number): string {
-  const { total, seconds } = wholeSeconds(totalSeconds)
+  const { total, seconds } = roundedClockParts(totalSeconds)
   const hours = Math.floor(total / 3600)
   if (hours > 0) {
     const minutes = Math.floor((total % 3600) / 60)
@@ -90,7 +90,7 @@ export function parseColonClock(raw: string): number | null {
 }
 
 function formatPaceSeconds(totalSeconds: number): string {
-  const { total, seconds } = wholeSeconds(totalSeconds)
+  const { total, seconds } = roundedClockParts(totalSeconds)
   return `${Math.floor(total / 60)}:${seconds}`
 }
 

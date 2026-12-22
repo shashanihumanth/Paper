@@ -247,7 +247,7 @@ A warm paper palette: cream and plaster grounds, ink and softened ink for type a
 
 A single full-height page column with `min-height: 100vh`, 42px side gutters, 16px gaps, and 24px top / 16px bottom padding. On desktop the header is a slim three-part row (wordmark left, four tracked nav links, outlined "Join waitlist" right), the hero is a two-column grid (1.04fr copy / 0.96fr visual) with a fluid 24–46px gap, the wall fills the hero height up to 560px, and the "Recent races" strip sits directly below the hero as a three-column row. The page then continues through the live demo, how it works, examples gallery, illustrative offer, FAQ, closing waitlist, and the footer at the end. The framed Poster is 66% of the wall width capped at 400px, keeps a 0.78 aspect ratio, and is slightly rotated -1deg; container-query units also limit its width by wall height.
 
-Breakpoints: at 1000px the hero stacks (copy, then a 420px-tall wall), the headline becomes 64px, and the Recent races cards become one column; at 720px the header moves the outline CTA beside the wordmark and wraps the nav underneath; at 600px gutters tighten to 18px, the headline fluidly scales between 44 and 64px, and the footer stacks; at 480px the waitlist row stacks. The Poster uses container queries on its own inline size: stats stay in one row above a 260px container and wrap to a three-column grid below it. Section and layout spacing follow the 4–48px scale in frontmatter (`--space-1` through `--space-12`) plus the 42px gutter. Documented component dimensions and sketch-derived offsets keep their exact values: the 13px input padding, 18px primary-button side padding, 10px Sample Race card padding, the 7px header nav-link vertical padding, the fluid 24–46px hero gap, the 18px responsive page and nav gap, and the chosen sketch's first-viewport offsets such as the 18px hero offer margin.
+Breakpoints: at 1000px the hero stacks (copy, then a 420px-tall wall), the headline becomes 64px, and the Recent races cards become one column; at 720px the header moves the outline CTA beside the wordmark and wraps the nav underneath; at 600px gutters tighten to 18px, the headline fluidly scales between 44 and 64px, and the footer stacks; at 480px the waitlist row stacks. The Poster uses container queries on its own inline size: stats stay in one row above a 260px container and wrap to a three-column grid below it. Section and layout spacing follow the 4–48px scale in frontmatter (`--space-1` through `--space-12`) plus the 42px gutter, except for the documented exact values below. Documented component dimensions and sketch-derived offsets keep their exact values: the 13px input padding, 18px primary-button side padding, 10px Sample Race card padding, the 10px editorial section gap from the chosen sketch's `.samples` rule, the 7px header nav-link vertical padding, the fluid 24–46px hero gap, the 18px responsive page and nav gap, and the chosen sketch's first-viewport offsets such as the 18px hero offer margin.
 
 ## Elevation & Depth
 
@@ -275,7 +275,7 @@ Everything is square: zero border radius on buttons, inputs, fields, cards, and 
 
 **Sample Race Card.** A mini paper ticket for "Recent races": 86×112px paper poster with a clay bar, mini route loop, and short bottom rule, beside a serif race title and tracked uppercase meta ending in "Sample". Cards sit in a bordered translucent card-surface row, one column per card on desktop and stacked on mobile. Its sketch-derived spacing stays exact: a 14px poster-to-copy gap, 7px clay-bar margin, 22px route inset bottom, and 5px title margin.
 
-**Section Pattern.** `Section` and `SectionHead` wrap content in an `.editorial-section` with a thin-rule header row: bold 10px uppercase title left and a muted tracked note right, wrapping on phones. Recent races, live demo, how it works, examples, offer, FAQ, and closing waitlist all use it.
+**Section Pattern.** `Section` and `SectionHead` wrap content in an `.editorial-section` with a 10px gap between header and content (the sketch's `.samples` value), and a thin-rule header row: bold 10px uppercase title left and a muted tracked note right, wrapping on phones. Recent races, live demo, how it works, examples, offer, FAQ, and closing waitlist all use it.
 
 **Header and Footer.** Header: 30px serif wordmark link left, four 11px uppercase tracked nav links, and outlined waitlist CTA right; wraps cleanly at 720px. Footer: two lines of 10px uppercase muted copy carrying the concept disclosure and the invented-sample-races note.
 
@@ -283,7 +283,7 @@ Everything is square: zero border radius on buttons, inputs, fields, cards, and 
 
 ### Do:
 - **Do** keep clay as the sole accent and use sage only for local success feedback.
-- **Do** use square corners, 1px hairline rules, and the frontmatter spacing scale for every new section.
+- **Do** use square corners, 1px hairline rules, and the frontmatter spacing scale for every new section, keeping only the documented sketch-exact values such as the 10px editorial section gap.
 - **Do** render every Poster through the shared `Poster` component and every route through `RouteLoop`.
 - **Do** reuse `WaitlistForm` with a unique `id` for the closing waitlist, keeping validation and demo-only copy identical.
 - **Do** keep text tokens at 4.5:1 or better on cream, paper, poster, card, and sage-wash surfaces.

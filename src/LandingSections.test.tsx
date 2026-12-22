@@ -8,9 +8,12 @@ afterEach(() => {
 })
 
 // The route SVG is decorative (aria-hidden), so its presence is read from the
-// accessible Poster figure rather than from internal class names.
+// accessible Poster figure rather than from internal class names. The route is
+// the unfilled stroke path, which must carry a non-empty path data string.
 function posterHasRoute(poster: HTMLElement): boolean {
-  return poster.querySelector('svg') !== null
+  const routePath = poster.querySelector('svg path[fill="none"]')
+  const d = routePath?.getAttribute('d')?.trim() ?? ''
+  return d.length > 0
 }
 
 describe('Landing page sections', () => {
