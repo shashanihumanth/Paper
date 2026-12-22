@@ -114,4 +114,19 @@ describe('App', () => {
     const hero = screen.getByRole('region', { name: /your race, worth framing/i })
     expect(within(hero).getByLabelText(/join the waitlist/i)).toHaveFocus()
   })
+
+  it('moves focus to the success panel after a valid waitlist submit', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const hero = screen.getByRole('region', { name: /your race, worth framing/i })
+    const email = within(hero).getByLabelText(/join the waitlist/i)
+    await user.type(email, 'runner@example.com')
+    const button = within(hero).getByRole('button', { name: /join the waitlist/i })
+    button.focus()
+    await user.keyboard('{Enter}')
+
+    const status = await screen.findByRole('status')
+    expect(status).toHaveFocus()
+  })
 })

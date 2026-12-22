@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(var(--space-6), 4vw, var(--space-12));
 }
 
 .offer-section__price {

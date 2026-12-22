@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react'
+import { useRef, type MouseEvent } from 'react'
 import Closing from './components/Closing'
 import Examples from './components/Examples'
 import Faq from './components/Faq'
@@ -7,21 +7,21 @@ import LiveDemo from './components/LiveDemo'
 import Offer from './components/Offer'
 import Poster from './components/Poster'
 import RecentRaces from './components/RecentRaces'
-import WaitlistForm from './components/WaitlistForm'
+import WaitlistForm, { type WaitlistFormHandle } from './components/WaitlistForm'
 import { KESTREL_POINT_HALF } from './data/sampleRaces'
 import { describePosterRace } from './domain/poster'
 import './App.css'
 
-function focusWaitlist(event: MouseEvent<HTMLAnchorElement>) {
-  const target =
-    document.getElementById('waitlist-email') ?? document.getElementById('waitlist')
-  if (target instanceof HTMLElement) {
-    event.preventDefault()
-    target.focus()
-  }
-}
-
 export default function App() {
+  const heroWaitlistRef = useRef<WaitlistFormHandle>(null)
+
+  function focusWaitlist(event: MouseEvent<HTMLAnchorElement>) {
+    const waitlist = heroWaitlistRef.current
+    if (!waitlist) return
+    event.preventDefault()
+    waitlist.focus()
+  }
+
   return (
     <div className="page">
       <a className="skip-link" href="#main">
@@ -54,7 +54,7 @@ export default function App() {
             <p className="lede">
               Turn your GPS route and race stats into a poster that keeps the day in view.
             </p>
-            <WaitlistForm />
+            <WaitlistForm ref={heroWaitlistRef} />
             <p className="offer">
               From $55 · 18×24 in, 24×36 in, A2 · Unframed · Ships worldwide
             </p>

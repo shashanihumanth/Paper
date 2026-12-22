@@ -5,6 +5,8 @@ import App from './App'
 import denseGpx from './test/fixtures/gpx/dense.gpx?raw'
 import incompleteGpx from './test/fixtures/gpx/incomplete.gpx?raw'
 import malformedGpx from './test/fixtures/gpx/malformed.gpx?raw'
+import multiRouteGpx from './test/fixtures/gpx/multi-route.gpx?raw'
+import multiTrackGpx from './test/fixtures/gpx/multi-track.gpx?raw'
 import routelessGpx from './test/fixtures/gpx/routeless.gpx?raw'
 import validGpx from './test/fixtures/gpx/valid.gpx?raw'
 
@@ -18,6 +20,25 @@ function getLiveDemo() {
 
 function gpxFile(name: string, content: string) {
   return new File([content], name, { type: 'application/gpx+xml' })
+}
+
+function getLivePoster(demo: HTMLElement) {
+  return within(demo).getByRole('figure', { name: /live poster preview/i })
+}
+
+// The route SVG is decorative (aria-hidden), so geometry is read from the
+// accessible Poster figure rather than from its internal class names.
+function posterRoutePath(poster: HTMLElement): string {
+  return poster.querySelector('svg path[fill="none"]')?.getAttribute('d') ?? ''
+}
+
+function posterRouteSvg(poster: HTMLElement): Element | null {
+  return poster.querySelector('svg')
+}
+
+function posterStartDot(poster: HTMLElement): Element | null {
+  const circles = poster.querySelectorAll('svg circle')
+  return circles[circles.length - 1] ?? null
 }
 
 function routePathPoints(path: string) {
@@ -66,8 +87,8 @@ describe('Live demo GPX upload', () => {
     await user.clear(within(demo).getByLabelText(/age-group placement/i))
     await user.type(within(demo).getByLabelText(/age-group placement/i), '11')
 
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
-    const samplePath = poster.querySelector('.route-loop__path')?.getAttribute('d')
+    const poster = getLivePoster(demo)
+    const samplePath = posterRoutePath(poster)
     expect(samplePath).toMatch(/^M 160 430 C/)
 
     await user.upload(
@@ -76,7 +97,7 @@ describe('Live demo GPX upload', () => {
     )
 
     expect(await within(demo).findByText('Imported route · valid.gpx')).toBeInTheDocument()
-    expect(within(demo).getByText('2.3 mi', { selector: '.poster__meta span' })).toBeInTheDocument()
+    expect(within(poster).getAllByText('2.3 mi').length).toBeGreaterThan(0)
     expect(within(demo).getByLabelText(/distance/i)).toHaveValue('2.3')
     expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('30:00')
     expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('12:58')
@@ -84,7 +105,7 @@ describe('Live demo GPX upload', () => {
     expect(within(demo).getByText('12:58/mi')).toBeInTheDocument()
     expect(within(demo).getByText('+98 ft')).toBeInTheDocument()
 
-    const importedPath = poster.querySelector('.route-loop__path')?.getAttribute('d')
+    const importedPath = posterRoutePath(poster)
     expect(importedPath).not.toBe(samplePath)
     expect(importedPath).toMatch(/^M [\d.]+ [\d.]+ L/)
     const points = routePathPoints(importedPath ?? '')
@@ -95,7 +116,7 @@ describe('Live demo GPX upload', () => {
     const spanX = Math.max(...points.map((point) => point.x)) - Math.min(...points.map((point) => point.x))
     const spanY = Math.max(...points.map((point) => point.y)) - Math.min(...points.map((point) => point.y))
     expect(spanX / spanY).toBeCloseTo(Math.cos((47.605 * Math.PI) / 180), 2)
-    const viewBox = poster.querySelector('.route-loop')?.getAttribute('viewBox')?.split(' ').map(Number)
+    const viewBox = posterRouteSvg(poster)?.getAttribute('viewBox')?.split(' ').map(Number)
     expect(viewBox).toEqual([0, 0, 700, 1000])
     expect(Math.min(...points.map((point) => point.x))).toBe(40)
     expect(Math.max(...points.map((point) => point.x))).toBe(660.3)
@@ -122,13 +143,58 @@ describe('Live demo GPX upload', () => {
     expect(document.cookie).toBe('')
   })
 
+  it('uses only the first track when a GPX file has multiple tracks and a route', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const demo = getLiveDemo()
+    const poster = getLivePoster(demo)
+
+    await user.upload(
+      within(demo).getByLabelText(/upload gpx file/i),
+      gpxFile('multi-track.gpx', multiTrackGpx),
+    )
+
+    expect(await within(demo).findByText('Imported route · multi-track.gpx')).toBeInTheDocument()
+    expect(within(demo).getByLabelText(/distance/i)).toHaveValue('1.2')
+    expect(within(demo).getAllByText('1.2 mi').length).toBeGreaterThan(0)
+    expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('8:00')
+    expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('6:55')
+    expect(within(demo).getByText('6:55/mi')).toBeInTheDocument()
+    expect(within(demo).getByLabelText(/elevation gain/i)).toHaveValue('+33')
+    expect(within(demo).getByText('+33 ft')).toBeInTheDocument()
+    expect(posterRoutePath(poster).match(/[ML]/g) ?? []).toHaveLength(3)
+  })
+
+  it('uses only the first route when a GPX file has no track and multiple routes', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const demo = getLiveDemo()
+    const poster = getLivePoster(demo)
+
+    await user.upload(
+      within(demo).getByLabelText(/upload gpx file/i),
+      gpxFile('multi-route.gpx', multiRouteGpx),
+    )
+
+    expect(await within(demo).findByText('Imported route · multi-route.gpx')).toBeInTheDocument()
+    expect(within(demo).getByLabelText(/distance/i)).toHaveValue('0.8')
+    expect(within(demo).getAllByText('0.8 mi').length).toBeGreaterThan(0)
+    expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('')
+    expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('')
+    expect(within(demo).getByLabelText(/elevation gain/i)).toHaveValue('+33')
+    expect(within(demo).getByText('+33 ft')).toBeInTheDocument()
+    expect(posterRoutePath(poster).match(/[ML]/g) ?? []).toHaveLength(3)
+  })
+
   it('clears route-derived stats that an incomplete GPX file cannot supply', async () => {
     const user = userEvent.setup()
     render(<App />)
 
     const demo = getLiveDemo()
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
-    const samplePath = poster.querySelector('.route-loop__path')?.getAttribute('d')
+    const poster = getLivePoster(demo)
+    const samplePath = posterRoutePath(poster)
 
     await user.upload(
       within(demo).getByLabelText(/upload gpx file/i),
@@ -144,7 +210,7 @@ describe('Live demo GPX upload', () => {
     expect(within(demo).queryByText('1:42:08')).not.toBeInTheDocument()
     expect(within(demo).queryByText('7:48/mi')).not.toBeInTheDocument()
     expect(within(demo).queryByText('+412 ft')).not.toBeInTheDocument()
-    expect(poster.querySelector('.route-loop__path')?.getAttribute('d')).not.toBe(samplePath)
+    expect(posterRoutePath(poster)).not.toBe(samplePath)
 
     expect(within(demo).getByLabelText(/runner name/i)).toHaveValue('Maya Chen')
     expect(within(demo).getByLabelText(/race name/i)).toHaveValue('Kestrel Point Half')
@@ -159,8 +225,8 @@ describe('Live demo GPX upload', () => {
     render(<App />)
 
     const demo = getLiveDemo()
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
-    const samplePath = poster.querySelector('.route-loop__path')?.getAttribute('d')
+    const poster = getLivePoster(demo)
+    const samplePath = posterRoutePath(poster)
     const input = within(demo).getByLabelText(/upload gpx file/i)
 
     await user.upload(input, gpxFile('malformed.gpx', malformedGpx))
@@ -178,7 +244,7 @@ describe('Live demo GPX upload', () => {
     expect(within(demo).getByLabelText(/runner name/i)).toHaveValue('Maya Chen')
     expect(within(demo).getByLabelText(/overall placement/i)).toHaveValue('184')
     expect(within(demo).getByLabelText(/age-group placement/i)).toHaveValue('22')
-    expect(poster.querySelector('.route-loop__path')?.getAttribute('d')).toBe(samplePath)
+    expect(posterRoutePath(poster)).toBe(samplePath)
   })
 
   it('shows an inline error for a routeless GPX file and leaves the current Race unchanged', async () => {
@@ -186,8 +252,8 @@ describe('Live demo GPX upload', () => {
     render(<App />)
 
     const demo = getLiveDemo()
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
-    const samplePath = poster.querySelector('.route-loop__path')?.getAttribute('d')
+    const poster = getLivePoster(demo)
+    const samplePath = posterRoutePath(poster)
     const input = within(demo).getByLabelText(/upload gpx file/i)
 
     await user.upload(input, gpxFile('routeless.gpx', routelessGpx))
@@ -201,7 +267,7 @@ describe('Live demo GPX upload', () => {
     expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('1:42:08')
     expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('7:48')
     expect(within(demo).getByLabelText(/elevation gain/i)).toHaveValue('+412')
-    expect(poster.querySelector('.route-loop__path')?.getAttribute('d')).toBe(samplePath)
+    expect(posterRoutePath(poster)).toBe(samplePath)
   })
 
   it('shows an inline error for an unreadable file and clears the error after a valid import', async () => {
@@ -233,8 +299,8 @@ describe('Live demo GPX upload', () => {
     render(<App />)
 
     const demo = getLiveDemo()
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
-    const samplePath = poster.querySelector('.route-loop__path')?.getAttribute('d')
+    const poster = getLivePoster(demo)
+    const samplePath = posterRoutePath(poster)
 
     await user.upload(
       within(demo).getByLabelText(/upload gpx file/i),
@@ -249,7 +315,7 @@ describe('Live demo GPX upload', () => {
     expect(within(demo).getByLabelText(/finish time/i)).toHaveValue('1:42:08')
     expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('7:48')
     expect(within(demo).getByLabelText(/elevation gain/i)).toHaveValue('+412')
-    expect(poster.querySelector('.route-loop__path')?.getAttribute('d')).toBe(samplePath)
+    expect(posterRoutePath(poster)).toBe(samplePath)
   })
 
   it('converts derived stats with the unit switch without drifting', async () => {
@@ -294,13 +360,13 @@ describe('Live demo GPX upload', () => {
     expect(within(demo).getByLabelText(/^pace/i)).toHaveValue('')
     expect(within(demo).getByLabelText(/elevation gain/i)).toHaveValue('')
 
-    const poster = within(demo).getByRole('figure', { name: /live poster preview/i })
-    const path = poster.querySelector('.route-loop__path')?.getAttribute('d') ?? ''
+    const poster = getLivePoster(demo)
+    const path = posterRoutePath(poster)
     const commands = path.match(/[ML]/g) ?? []
     expect(commands.length).toBeGreaterThan(20)
     expect(commands.length).toBeLessThanOrEqual(600)
 
-    const svg = poster.querySelector('.route-loop')
+    const svg = posterRouteSvg(poster)
     const viewBox = svg?.getAttribute('viewBox')?.split(' ').map(Number) ?? []
     expect(viewBox).toHaveLength(4)
     const [, , width, height] = viewBox
@@ -318,7 +384,7 @@ describe('Live demo GPX upload', () => {
 
     expect(points[0].x).toBeGreaterThan(Math.max(...xs) - 1)
     expect(Math.min(...ys)).toBeLessThan(points[0].y - 100)
-    const startDot = poster.querySelector('.route-loop__start-dot')
+    const startDot = posterStartDot(poster)
     expect(Number(startDot?.getAttribute('cx'))).toBeCloseTo(points[0].x, 0)
     expect(Number(startDot?.getAttribute('cy'))).toBeCloseTo(points[0].y, 0)
   })

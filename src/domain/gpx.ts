@@ -1,5 +1,5 @@
 import type { PosterRoute } from './poster'
-import { formatClock } from './demoRace'
+import { FEET_TO_METRES, formatClock, parseDecimal } from './raceState'
 
 export type GpxError = 'malformed' | 'routeless'
 
@@ -29,7 +29,6 @@ interface XY {
 
 const EARTH_RADIUS_METRES = 6371008.8
 const METRES_PER_MILE = 1609.344
-const METRES_PER_FOOT = 0.3048
 const FRAME_LONG_SIDE = 1000
 const FRAME_PADDING = 40
 const MAX_PATH_POINTS = 600
@@ -40,10 +39,7 @@ function toRadians(degrees: number): number {
 
 function parseNumber(raw: string | null): number | null {
   if (raw === null) return null
-  const trimmed = raw.trim()
-  if (!trimmed) return null
-  const value = Number(trimmed)
-  return Number.isFinite(value) ? value : null
+  return parseDecimal(raw)
 }
 
 function childText(node: Element, localName: string): string | null {
@@ -58,10 +54,13 @@ function hasParserError(doc: Document): boolean {
   )
 }
 
-function collectPoints(doc: Document): GpxPoint[] {
-  const trackPoints = Array.from(doc.getElementsByTagNameNS('*', 'trkpt'))
-  const routePoints = Array.from(doc.getElementsByTagNameNS('*', 'rtept'))
-  const nodes = trackPoints.length > 0 ? trackPoints : routePoints
+function directChildren(node: Element, localName: string): Element[] {
+  return Array.from(node.children).filter(
+    (child) => child.localName.toLowerCase() === localName,
+  )
+}
+
+function parsePointElements(nodes: Element[]): GpxPoint[] {
   const points: GpxPoint[] = []
 
   for (const node of nodes) {
@@ -83,6 +82,24 @@ function collectPoints(doc: Document): GpxPoint[] {
   }
 
   return points
+}
+
+function collectPoints(doc: Document): GpxPoint[] {
+  const track = doc.getElementsByTagNameNS('*', 'trk')[0]
+  if (track) {
+    const trackNodes: Element[] = []
+    for (const segment of directChildren(track, 'trkseg')) {
+      trackNodes.push(...directChildren(segment, 'trkpt'))
+    }
+    const trackPoints = parsePointElements(trackNodes)
+    if (trackPoints.length > 0) return trackPoints
+  }
+
+  const route = doc.getElementsByTagNameNS('*', 'rte')[0]
+  if (route) {
+    return parsePointElements(directChildren(route, 'rtept'))
+  }
+  return []
 }
 
 function haversineMetres(a: GpxPoint, b: GpxPoint): number {
@@ -116,7 +133,7 @@ function elevationGainFeet(points: GpxPoint[]): number | null {
     const delta = elevations[index] - elevations[index - 1]
     if (delta > 0) gainMetres += delta
   }
-  return gainMetres / METRES_PER_FOOT
+  return gainMetres / FEET_TO_METRES
 }
 
 function finishTime(points: GpxPoint[]): { text: string; seconds: number } | null {
